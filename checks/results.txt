@@ -1,0 +1,8 @@
+Uniform dimension margin                                3/800    0.003750000000
+Triangle lower bound (liminf)                     3491/500000    0.006982000000
+Paw upper bound (limsup)                      26217/100000000    0.000262170000
+Triangle upper bound (limsup)                  85809/12400000    0.006920080645
+Separation of the bounds                        3839/62000000    0.000061919355
+Density saving                                      1/4000000    0.000000250000
+Odd cycle pairs for orders 6 through 2001 passed.
+All checks passed.

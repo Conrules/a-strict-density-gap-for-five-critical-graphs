@@ -1,0 +1,521 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{needspace,xurl,enumitem,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdfsubject={Extremal graph theory},pdfkeywords={five-critical graphs, induced paws, chromatic number, graph joins}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{muted}{gray}{0.28}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\miss}{\overline{e}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlist{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=1pt}
+\AddToHook{cmd/section/before}{\par\Needspace{6\baselineskip}}
+\begin{document}
+
+\paperheading{A Strict Density Gap for Five-Critical Graphs}{A Strict Density Gap for Five-Critical Graphs}
+
+\paperabstract{Let $f_k(n)$ be the maximum number of edges in a $k$-chromatic graph of order $n$ in which the deletion of any edge decreases the chromatic number. We prove that $f_5(n)<\frac{1-10^{-6}}{4}n^2$ for all sufficiently large $n$. The main idea is to use two matchings obtained from different edge deletions to bound the number of induced copies of a triangle with a pendant edge. Counting these copies in a second way gives an upper bound on the number of triangles, which contradicts a lower bound obtained by a dimension argument. As an application, we determine the maximum number of edges and the unique extremal graph for sufficiently large six-critical graphs whose nonisolated vertices induce a nontrivial join.}{critical graph, chromatic number, edge density, induced paw, graph join}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. Following Erd\H{o}s~\cite[p.~28]{Erdos}, we call a graph $G$ \emph{$k$-critical} if $\chi(G)=k$ and $\chi(G-e)<k$ for every $e\in E(G)$. Let $f_k(n)$ be the maximum number of edges in a $k$-critical graph of order $n$. This definition allows isolated vertices. We call the graph obtained by deleting all isolated vertices the \emph{core} of $G$. Every proper subgraph of the core has chromatic number less than $k$, since deleting any vertex of the core deletes at least one edge.
+
+Erd\H{o}s~\cite{Erdos,Problem} asked whether $f_6(n)\sim\frac{n^2}{4}$. The join of two odd cycles of nearly equal lengths gives the lower bound. Here the \emph{join} $H\vee J$ of two vertex-disjoint graphs is obtained from their disjoint union by adding all edges between $V(H)$ and $V(J)$. Another way to obtain a six-critical graph is to add a universal vertex to a five-critical graph without isolated vertices. Thus one is led to ask how close $f_5(n)$ can be to $\frac{n^2}{4}$.
+
+For $k=5$, the bound of Luo, Ma and Yang~\cite[Theorem~1.1]{LMY} gives the coefficient $\frac{1}{3}-\frac{1}{36\cdot4^2}=\frac{191}{576}$. ToskElCalcetin~\cite[Theorem~1]{Tosk} proved that $f_5(n)\le(\frac{1}{4}+o(1))n^2$ and gave a construction with coefficient $\frac{2}{13}$ in~\cite{ToftFive}. We prove that the coefficient $\frac{1}{4}$ in the upper bound can be decreased by an absolute constant.
+
+\begin{theorem}\label{thm:gap}
+For all sufficiently large $n$, we have $f_5(n)<\frac{1-10^{-6}}{4}n^2$.
+\end{theorem}
+
+A graph is a nontrivial join if and only if its complement is disconnected. Let $j_6(n)$ denote the maximum number of edges in a six-critical graph of order $n$ whose core is a nontrivial join. The asymptotic bound on $f_5(n)$ gives $j_6(n)\le(\frac{1}{4}+o(1))n^2$~\cite{Report,Tosk}. Theorem~\ref{thm:gap} allows us to determine $j_6(n)$ exactly for all sufficiently large $n$.
+
+\begin{theorem}\label{thm:join}
+Let $m=2\lfloor n/2\rfloor$. For all sufficiently large $n$,
+\[
+ j_6(n)=\frac{m^2}{4}+m-\mathbf 1_{\{4\mid m\}}.
+\]
+Up to isomorphism, the unique extremal graph is the join of two odd cycles whose lengths sum to $m$ and differ by at most two, together with $n-m$ isolated vertices.
+\end{theorem}
+
+We give the main idea of the proof of Theorem~\ref{thm:gap}. Suppose that $G$ is a five-critical graph with nearly $\frac{n^2}{4}$ edges. In any proper four-coloring of $G-xy$, the vertices $x$ and $y$ have the same color. Moreover, each of them has a neighbor of each of the other three colors, since otherwise we could recolor that vertex and obtain a four-coloring of $G$.
+
+As in~\cite[Lemmas~1 and~2]{Tosk}, we use the triangle removal lemma to restrict the colors on a large subset of a neighborhood. The degree estimate obtained by summing over the neighborhoods also follows from~\cite[(4)]{Tosk}. To obtain a strict inequality, we keep track of the missing pairs at each vertex. In each component of the bipartite graph induced by the chosen set, we match the non-cut vertices on either side to private neighbors outside the set.
+
+For an edge $xy$, put $C_{xy}=N(x)\cap N(y)$ and $D_{xy}=V(G)\setminus(N(x)\cup N(y))$. An edge $zv$ with $z\in C_{xy}$ and $v\in D_{xy}$ gives an induced \emph{paw}, that is, a triangle with one pendant edge. The neighborhoods of $x$ and $y$ give two matchings into $D_{xy}$. If $v$ is covered by both matchings, we show by deleting $xz$ that $v$ and one of its partners have at most one common neighbor in a specified subset of $C_{xy}$. This gives an upper bound on the number of induced paws. We then count edges from the vertices having no neighbor in a given triangle to those having at least two neighbors in it. Each such edge gives an induced paw. In this way we obtain an upper bound on the number of triangles. On the other hand, applying a dimension argument to the cut between $N(y)$ and its complement gives a larger lower bound.
+
+\section{Private Neighbors and Degree Estimates}\label{sec:local}
+
+Throughout Sections~\ref{sec:local}--\ref{sec:paw}, let $G$ be a five-critical graph of order $n$. Write $d_x=d_G(x)$, $d_U(x)=|N(x)\cap U|$ and $e(U)=e(G[U])$. For disjoint sets $U,V$, write $e(U,V)$ for the number of edges between them and $\miss(U,V)=|U||V|-e(U,V)$. Let $\mathcal T$ be the set of ordered triples spanning a triangle and put $\tau=|\mathcal T|/n^3$. Thus $|\mathcal T|=2\sum_y e(N(y))$.
+
+\begin{lemma}\label{lem:trim}
+There are a set $Y\subseteq V(G)$ and sets $S_y\subseteq N(y)$ for $y\in Y$ with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\sum_{y\notin Y}e(N(y))=o(n^3)$ and $|N(y)\setminus S_y|=o(n)$ uniformly for $y\in Y$.
+\item $G[S_y]$ is bipartite. For every $x\in S_y$, every proper four-coloring of $G-yx$ uses at most two colors on $S_y\setminus\{x\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix $ab\in E(G)$ and let $U=N(a)\cap N(b)$. For each $y\in U$, choose a maximal family $M_y$ of pairwise disjoint pairs $\{x,z\}\subseteq N(y)\setminus\{a,b\}$ such that $N(x)\cap N(z)\cap U=\{y\}$.
+
+Consider a tripartite graph with one part a copy of $U$ and the other two parts copies of $V(G)\setminus\{a,b\}$. Join each $y$ in the first part to both copies of each of its neighbors other than $a,b$. Fix an ordering of $V(G)$. For every $\{x,z\}\in M_y$ with $x<z$, join the copy of $x$ in the second part to the copy of $z$ in the third part. Each edge between the last two parts lies in exactly one triangle. The triangles at each $y$ are edge-disjoint by the choice of $M_y$, and triangles at different vertices of the first part cannot share an edge. Thus there are $O(n^2)$ triangles, and destroying all of them requires deleting at least $\sum_{y\in U}|M_y|$ edges. By the triangle removal lemma~\cite{Fox}, this sum is $o(n^2)$, uniformly in $ab$.
+
+Delete $a,b$ and the vertices in the pairs of $M_y$ from $N(y)$ to obtain $S_{y,ab}$. For distinct $x,z\in S_{y,ab}$, maximality gives a second common neighbor $y'\in U\setminus\{y\}$. In any four-coloring of $G-yx$, the colors of $a,b$ and $x$ are distinct. Since $y'$ is adjacent to all three, it has the fourth color. Now $z$ is adjacent to $y,y'$, so its color is one of the two colors of $a,b$. This holds for every $z\ne x$ in the same set $S_{y,ab}$.
+
+For each $y$ with $e(N(y))>0$, choose $ab\in E(G[N(y)])$ minimizing $|N(y)\setminus S_{y,ab}|$. Put $S_y=S_{y,ab}$ and $\ell_y=|N(y)\setminus S_y|$. Summing the preceding estimate over $ab$ gives
+\[
+ \sum_{y:\,e(N(y))>0}e(N(y))\ell_y
+ \le \sum_{ab\in E(G)}\sum_{y\in N(a)\cap N(b)}(2+2|M_y|)
+ \le \alpha_n n^4
+\]
+for some $\alpha_n>0$ tending to zero. Here $M_y$ in the double sum is chosen for the edge $ab$. Discard the vertices with $e(N(y))=0$ or $\ell_y>\sqrt{\alpha_n}\,n$. The sum of $e(N(y))$ over them is at most $\sqrt{\alpha_n}\,n^3$.
+
+For each remaining $y$, deleting any vertex of $G[S_y]$ leaves a bipartite graph by the coloring property just proved. If $G[S_y]$ is not bipartite, a shortest odd cycle must contain every vertex and cannot have a chord. Hence $e(N(y))\le n+\ell_y n$. Discarding these vertices $y$ costs another $o(n^3)$ in the sum. The remaining vertices form the required set $Y$.
+\end{proof}
+
+Call $xy$ \emph{retained} if $x,y\in Y$, $x\in S_y$ and $y\in S_x$. By Lemma~\ref{lem:trim}, only $o(n^3)$ ordered triangles contain an edge that is not retained. Indeed, a discarded center accounts for $2e(N(y))$ ordered triangles with that center first, and each omitted neighbor at a remaining center has at most $n$ extensions to a triangle. Every copy of $K_4$ contains an edge that is not retained, since otherwise three of its vertices would form a triangle in $G[S_y]$ for the fourth vertex $y$. Thus each copy contains one of the exceptional triangles. Since each such triangle has at most $n$ extensions and there are only four choices for the omitted position, the number of ordered copies of $K_4$ is $o(n^4)$.
+
+For $y\in Y$, put $S=S_y$ and $T=V(G)\setminus S$. Let $H$ be a component of $G[S]$ with bipartition $(U_1,U_2)$. For $i=1,2$, let $W_i$ consist of the vertices in $U_i$ that are not cut vertices of $H$, and put $w_i=|W_i|$. We regard an isolated vertex as a non-cut vertex.
+
+\begin{lemma}\label{lem:local}
+For each $i$ there is an injection $\pi_i:W_i\to T$ such that $N(\pi_i(x))\cap U_i=\{x\}$ for every $x\in W_i$. Moreover, if $h=|V(H)|$ and $w=w_1+w_2$, then
+\[
+ 2e(H)\le w_1^2+w_2^2+2(h-w).
+\]
+\end{lemma}
+\begin{proof}
+For $x\in W_i$ take a four-coloring of $G-yx$. By Lemma~\ref{lem:trim}, at most two colors occur on $S\setminus\{x\}$. Since $H-x$ is connected or empty, each of its two parts is monochromatic whenever nonempty. Assign distinct colors to the two parts, respecting the coloring and avoiding the common color of $x,y$. This is possible even if one or both parts are empty.
+
+The vertex $x$ has a neighbor of the color assigned to $U_i\setminus\{x\}$. All neighbors of $x$ in $S$ belong to $U_{3-i}$, so this neighbor lies in $T$. It is adjacent to no vertex of $U_i\setminus\{x\}$, since they have its color. Choose it as $\pi_i(x)$. The private neighbor condition implies injectivity.
+
+For $h=1$ the inequality is immediate. Otherwise let $h_1,\ldots,h_l$ be the orders of the blocks of $H$, counting a bridge as a block of order two. The block-cut tree gives $\sum_j(h_j-1)=h-1$. Each cut vertex belongs to at least two blocks, so there are at most $l-1$ cut vertices. Thus $\sum_j(h_j-2)=h-1-l\le w-2$. Since the blocks are bipartite and partition the edges,
+\[
+ e(H)\le\sum_j\frac{h_j^2}{4}
+ =h-1+\frac{1}{4}\sum_j(h_j-2)^2
+ \le h-1+\frac{(w-2)^2}{4}
+ =h-w+\frac{w^2}{4}.
+\]
+Now $w^2\le2(w_1^2+w_2^2)$ gives the assertion.
+\end{proof}
+
+Let $W_y$ be the union of the sets $W_i$ over the components of $G[S_y]$, and put $K_y=S_y\setminus W_y$. For each $x\in S_y$, define
+\[
+ A_y(x)=
+ \begin{cases}
+ W_i\setminus\{x\},&x\in W_i\text{ in its component},\\
+ \varnothing,&x\in K_y,
+ \end{cases}
+ \qquad
+ r_y(x)=|T\setminus N(x)|-|A_y(x)|.
+\]
+By Lemma~\ref{lem:local}, the images of the vertices in $A_y(x)$ are distinct and miss $x$. Thus $r_y(x)\ge0$. We record the following consequence for later use.
+
+\begin{lemma}\label{lem:matching}
+For $y\in Y$ and $x\in S_y$, there is a matching between $A_y(x)$ and $D_{xy}$ leaving at most $r_y(x)$ vertices of $D_{xy}$ uncovered. In particular, $|D_{xy}|\le |A_y(x)|+r_y(x)$.
+\end{lemma}
+\begin{proof}
+Since $S_y\subseteq N(y)$, we have $D_{xy}\subseteq T\setminus N(x)$. The matching given by the injection on $A_y(x)$ misses exactly $r_y(x)$ vertices of $T\setminus N(x)$. Keep only its edges ending in $D_{xy}$. This also proves the assertion when $A_y(x)=\varnothing$.
+\end{proof}
+
+Put $R_y=\sum_{x\in S_y}r_y(x)$ and $L_y=\miss(S,T)-2e(S)$. For each $z\in W_i$ in a component of $G[S_y]$, put $b_y(z)=|W_{3-i}\setminus N(z)|$ in that component. Write
+\[
+ P_y=\sum_{x\in K_y}d_{S_y}(x),\qquad
+ B_y=\sum_{z\in W_y}b_y(z).
+\]
+Thus $P_y$ counts edges incident with cut vertices, counting an edge twice if both endpoints are cut vertices. Also $B_y$ counts twice the number of missing pairs between the two sets of non-cut vertices in the same component. We write $R=n^{-3}\sum_{y\in Y}R_y$ and define $L,P,B$ analogously.
+
+Suppose, contrary to Theorem~\ref{thm:gap}, that for arbitrarily large $n$ there is a five-critical graph $G$ of order $n$ satisfying
+\begin{equation}\label{eq:density}
+ \rho=\frac{e(G)}{n^2}\ge\frac{1}{4}-\delta,\qquad
+ \delta=\frac{1}{4\,000\,000},\qquad
+ \beta=\sqrt{\delta}=\frac{1}{2000}.
+\end{equation}
+We consider a sequence of such graphs with $n\to\infty$. Put $a_x=d_x-n/2$.
+
+\begin{lemma}\label{lem:est}
+Under \eqref{eq:density}, we have
+\begin{align}
+ R&\le L+o(1)\le 2\delta+o(1),&
+ \sum_xa_x^2&\le(\delta+o(1))n^3,\label{eq:moments}\\
+ P&\le\frac{\beta}{2}+4\delta+o(1),&
+ B&\le\beta+10\delta+o(1).\label{eq:errors}
+\end{align}
+Moreover, for all sufficiently large $n$, every set $W_i$ in every component of $G[S_y]$, $y\in Y$, has size at most $bn$, where $b=0.26$.
+\end{lemma}
+\begin{proof}
+Fix $y\in Y$ and again write $S=S_y$ and $T=V(G)\setminus S$. Summing Lemma~\ref{lem:local} over the components of $G[S]$ gives
+\begin{equation}\label{eq:res}
+ 0\le R_y=\miss(S,T)-\sum_{H,i}w_i(w_i-1)
+ \le L_y+2|S|-|W_y|.
+\end{equation}
+For any $S\subseteq V(G)$ we have $\miss(S,V(G)\setminus S)-2e(S)=\sum_{x\in S}(n-|S|-d_x)$. Applying this identity to the full neighborhoods gives
+\begin{equation}\label{eq:moment}
+ \sum_y\big(\miss(N(y),V(G)\setminus N(y))-2e(N(y))\big)
+ =n\sum_xd_x-2\sum_xd_x^2.
+\end{equation}
+Indeed, the two degree terms in the double sum each contribute $\sum_xd_x^2$. For $y\in Y$, replacing $N(y)$ by $S_y$ changes the summand by at most $2n|N(y)\setminus S_y|=o(n^2)$. For $y\notin Y$, the sum of the summands is at least $-2\sum_{y\notin Y}e(N(y))=-o(n^3)$. Hence \eqref{eq:res} and \eqref{eq:moment} give
+\[
+ 0\le R\le L+o(1)
+ \le\frac{1}{2}-2\rho-\frac{2}{n^3}\sum_xa_x^2+o(1).
+\]
+This proves \eqref{eq:moments} and gives $\rho\le\frac{1}{4}+o(1)$. By Cauchy--Schwarz, $\sum_x|a_x|\le(\beta+o(1))n^2$. Since $\sum_xa_x=(2\rho-\frac{1}{2})n^2\le o(n^2)$, we also have
+$\sum_x(a_x)_+\le(\frac{\beta}{2}+o(1))n^2$, where $u_+=\max\{u,0\}$.
+
+For $x\in K_y$, the definition of $r_y(x)$ gives
+$d_{S_y}(x)=r_y(x)+d_x+|S_y|-n\le r_y(x)+(a_x)_++(a_y)_+$.
+As $x\in S_y$ implies $xy\in E(G)$, it follows that
+\[
+ P\le R+\frac{2}{n^3}\sum_xd_x(a_x)_+
+ =R+\frac{1}{n^2}\sum_x(a_x)_++\frac{2}{n^3}\sum_x(a_x)_+^2
+ \le\frac{\beta}{2}+4\delta+o(1).
+\]
+Since $e(S_y)-e(W_y)\le P_y$, we have
+\[
+ B_y=\sum_H2w_1w_2-2e(W_y)
+ \le \sum_{H,i}w_i^2-2e(S_y)+2P_y
+ =L_y-R_y+|W_y|+2P_y.
+\]
+Thus $B\le L+2P+o(1)$, giving the second inequality in \eqref{eq:errors}.
+
+Finally, each $x\in W_i$ misses the $w_i$ vertices in $W_i$, including itself, and at least $w_i-1$ vertices of $T$. Hence $n-d_x\ge 2w_i-1$. If $w_i>n/4$, then
+$w_i(2w_i-1-n/2)\le\sum_x|a_x|\le(\beta+o(1))n^2$.
+Dividing by $w_i>n/4$ gives $w_i/n\le\frac{1}{4}+2\beta+o(1)<0.26$ for all sufficiently large $n$.
+\end{proof}
+
+\section{Missing Edges Across a Cut}\label{sec:cut}
+
+We first give a lower bound on the number of missing edges between two independent sets. The argument uses the dimension method of Davis~\cite{Davis}. We keep track of the vertices that can provide the required colors on each side separately.
+
+\begin{lemma}\label{lem:rank}
+Let $A,B$ be disjoint vertex sets in a five-critical graph $G$ and put $Z=V(G)\setminus(A\cup B)$. Suppose that each vertex of $A$ misses at most $d$ vertices of $B$ and conversely. Let $A'\subseteq A$ and $B'\subseteq B$ be independent sets, each of size greater than $4(d+1)$. Then
+\[
+ \miss(A',B')\ge
+ \big(|A'|-|A\setminus A'|-|Z|\big)_+
+ \big(|B'|-|B\setminus B'|-|Z|\big)_+ .
+\]
+\end{lemma}
+\begin{proof}
+For $p\in(A\setminus A')\cup Z$ let $u_p$ be the incidence vector of $N(p)\cap A'$ in $\mathbb Q^{A'}$. Define $v_q$ analogously for $q\in(B\setminus B')\cup Z$ and $B'$. Let $U$ and $V$ be the orthogonal complements of the spans of the $u_p$ and the $v_q$, respectively. Their dimensions are at least the corresponding factors in the assertion.
+
+Consider the space of $A'\times B'$ matrices spanned by $uv^{\mathsf T}$ with $u\in U$ and $v\in V$. Its dimension is $\dim U\dim V$, since the outer products of two bases span this space and are linearly independent. Indeed, multiplying a linear relation on the right by each vector of the dual basis in $V$ gives a linear relation among the basis vectors of $U$. We show that each matrix $M$ in this space is determined by its entries on the missing pairs. By linearity it suffices to prove that if all these entries vanish, then $M=0$.
+
+Fix an edge $ij$ with $i\in A'$ and $j\in B'$. In a four-coloring of $G-ij$, let the common color of $i,j$ be 4. A most frequent color on each of $A'$ and $B'$ occurs more than $d+1$ times. Such a color on $A'$ cannot occur anywhere in $B$, since each vertex of $B$ misses at most $d$ vertices of $A'$ and only one edge was deleted. The analogous assertion holds for $B'$. Thus these two colors are distinct and different from 4. Name them 1 and 2, respectively.
+
+Now $i$ has a neighbor $p$ of color 1 and $j$ has a neighbor $q$ of color 2. By independence and the preceding observation, $p\in(A\setminus A')\cup Z$ and $q\in(B\setminus B')\cup Z$. Put $P=N(p)\cap A'$ and $Q=N(q)\cap B'$. Only colors 3 and 4 occur on $P\cup Q$, since color 2 is absent from $A$ and color 1 is absent from $B$.
+
+Write $P_k,Q_k$ for the vertices of color $k$ in $P,Q$, respectively, and $M(X,Y)$ for the sum of the entries on $X\times Y$. Since $u_p^{\mathsf T}M=0$ and $Mv_q=0$, we have
+\[
+ M(P_4,Q_4)=-M(P_3,Q_4)=M(P_3,Q_3)=0.
+\]
+The last equality holds because $P_3\times Q_3$ contains no edge. The only edge in $P_4\times Q_4$ is $ij$, so $M_{ij}=0$. This proves the required injectivity and hence the dimension bound.
+\end{proof}
+
+\begin{lemma}\label{lem:cut}
+Let $G$ be a five-critical graph of sufficiently large order $n$. If $V(G)=A_0\cup B_0$ is a partition with $\min\{|A_0|,|B_0|\}\ge0.49n$, then $\miss(A_0,B_0)\ge0.007n^2$.
+\end{lemma}
+\begin{proof}
+Suppose that $\miss(A_0,B_0)<0.007n^2$. Put $t=0.05$. As long as a vertex misses at least $tn$ vertices on the current opposite side, remove it. Let $A,B$ be the remaining sides and let $Z$ be the set of removed vertices. Write $a=|A|/n$, $c=|B|/n$ and $r=|Z|/n$. Each removal accounts for at least $tn$ missing pairs that have not been counted before. Hence
+\begin{equation}\label{eq:cut}
+ r\le0.14,\qquad a+c=1-r,\qquad \min\{a,c\}\ge0.49-r,\qquad
+ \miss(A,B)\le(0.007-tr)n^2.
+\end{equation}
+
+For each edge $uv$ between $A$ and $B$, fix a four-coloring of $G-uv$. Call a color frequent on a side if it occurs there more than $tn+1$ times. Since both sides have size at least $0.35n$, each has a frequent color. Such a color cannot occur on the opposite side by the choice of $A,B$. In particular, the common color of $u,v$ is frequent on neither side.
+
+Fix $v\in B$, put $X=N(v)\cap A$, and let $I$ consist of the vertices $u\in X$ for which two colors are frequent on $B$ in the chosen coloring of $G-uv$. For each $u\in I$, the set $X\setminus\{u\}$ is monochromatic, since it avoids both frequent colors on $B$ and the color of $v$. If $|I|\ge3$, then $X$ is independent. Indeed, for any two of its vertices we can choose $u\in I$ different from both.
+
+Still assuming $|I|\ge3$, we have $|X|\ge(0.49-r-t)n$, so the color of $X\setminus\{u\}$ is frequent on $A$. The vertex $u$ has a neighbor of this color. It lies in $Z\cup(A\setminus X)$ by independence of $X$ and the absence of this color from $B$. It misses every vertex of $X\setminus\{u\}$. Thus different $u$ require distinct neighbors, although their colorings may differ. Consequently $|I|\le(r+t)n$, which also holds if $|I|\le2$ for large $n$.
+
+Summing over $v$ and interchanging the two sides, we see that the number of edges with two frequent colors on either side is at most
+$(1-r)(r+0.05)n^2\le0.1634n^2$, since the product is increasing for $0\le r\le0.14$. On the other hand, $a+c=1-r$ and $\min\{a,c\}\ge0.49-r$ imply $ac\ge(0.49-r)0.51$. Therefore
+\[
+ \frac{e(A,B)}{n^2}\ge(0.49-r)0.51-0.007\ge0.1715.
+\]
+Choose an edge for which there is exactly one frequent color on each side. Let $A'$ and $B'$ be the corresponding color classes on their respective sides. They are independent. On each side the color frequent on the other side is absent and each of the two remaining colors occurs at most $tn+1$ times. Hence
+$|A\setminus A'|,|B\setminus B'|\le2tn+2$.
+In particular, $|A'|,|B'|\ge0.25n-2>4(tn+1)$ for large $n$.
+
+Both factors in Lemma~\ref{lem:rank} are at least $(0.49-2r-4t)n-4=(0.29-2r)n-4$. Put $s=0.007-0.05r$. By \eqref{eq:cut} we obtain
+\[
+ sn^2\ge\miss(A',B')\ge\big((0.01+40s)n-4\big)^2.
+\]
+However, $\sqrt{s}\le0.00625+40s$ by completing the square. This gives a contradiction for all sufficiently large $n$.
+\end{proof}
+
+\begin{corollary}\label{cor:tri}
+Under \eqref{eq:density}, we have $\tau>0.00697$ for all sufficiently large $n$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:moments}, at most $(10^4\delta+o(1))n$ vertices satisfy $|a_y|>0.01n$. For every other vertex $y$, apply Lemma~\ref{lem:cut} to $N(y)$ and its complement. Since $2\sum_y e(N(y))=\tau n^3$, it follows from \eqref{eq:moment} that
+\[
+ \tau\ge0.007(1-10^4\delta)-2\delta-o(1)=0.006982-o(1).\qedhere
+\]
+\end{proof}
+
+\section{Two Matchings and Induced Paws}\label{sec:paw}
+
+Let $\vec E(G)=\{(x,y):xy\in E(G)\}$. For each ordered edge $(x,y)$ write $m_{xy}=e(C_{xy},D_{xy})$. Put
+\[
+ \omega=\frac{1}{n^4}\sum_{(x,y)\in\vec E(G)}m_{xy}
+ =\frac{1}{n^4}\sum_{(x,y,z)\in\mathcal T}d_{D_{xy}}(z).
+\]
+Each induced paw is counted twice, according to the order of the two vertices of degree two in the paw.
+
+Fix a retained edge $xy$ and put $C=C_{xy}$, $D=D_{xy}$ and $J=C\cap W_y\cap W_x$. By Lemma~\ref{lem:matching}, we may fix a matching between $A_y(x)$ and $D$ and another between $A_x(y)$ and $D$, leaving at most $r_y(x)$ and $r_x(y)$ vertices of $D$ uncovered, respectively. We fix both matchings before choosing a coloring of a graph obtained by deleting another edge.
+
+\begin{lemma}\label{lem:common}
+Suppose $v\in D$ is covered by both matchings, with partners $a\in A_y(x)$ and $f\in A_x(y)$. Then $|N(v)\cap N(a)\cap J|\le1$.
+\end{lemma}
+\begin{proof}
+Suppose that $z,z'$ are two distinct vertices in $N(v)\cap N(a)\cap J$. Take a four-coloring of $G-xz$ and give the common color of $x,z$ the name 4. In $G[S_x]$, the vertices $y,z,z'$ lie in the same component, since $y$ is adjacent to $z,z'$. Also $f$ lies in the same part of this component as $y$. Since $z\in W_x$, deleting $z$ leaves the component connected. By Lemma~\ref{lem:trim}, the remaining component uses at most two colors. Thus $y$ and $f$ have the same color, say 2, and $z'$ has a different color, say 3. Here $z'$ cannot have color 4 since it is adjacent to $x$.
+
+Since $a\in A_y(x)\subseteq S_y$, it is adjacent to $y$. Thus $a$ is adjacent to $y,z,z'$ and hence has color 1. But $v$ is adjacent to $a,f,z',z$, which have colors $1,2,3,4$, respectively. This is a contradiction. See Figure~\ref{fig:paw}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ vertex/.style={circle,draw=teal,fill=white,inner sep=0pt,minimum size=5.6mm,font=\small},
+ ordinary/.style={draw=black!75,line width=.65pt},
+ matching/.style={draw=teal,line width=1.35pt},
+ absent/.style={draw=black!45,densely dashed,line width=.55pt}]
+\begin{scope}
+ \coordinate (X) at (0,0.85);
+ \coordinate (Y) at (0,-0.85);
+ \coordinate (Z) at (1.72,0);
+ \coordinate (V) at (3.7,0);
+ \draw[absent] (X)--(V)--(Y);
+ \draw[ordinary] (X)--(Y)--(Z)--cycle;
+ \draw[matching] (Z)--(V);
+ \node[vertex] at (X){$x$};
+ \node[vertex] at (Y){$y$};
+ \node[vertex] at (Z){$z$};
+ \node[vertex] at (V){$v$};
+\end{scope}
+\begin{scope}[xshift=8.1cm]
+ \coordinate (v) at (0,0);
+ \coordinate (a) at (-1.50,0.78);
+ \coordinate (f) at (-1.50,-0.78);
+ \coordinate (s) at (1.50,-0.78);
+ \coordinate (z) at (1.50,0.78);
+ \draw[matching] (a)--(v)--(f);
+ \draw[ordinary] (s)--(v)--(z);
+ \node[vertex,label=left:{$a$}] at (a){$1$};
+ \node[vertex,label=left:{$f$}] at (f){$2$};
+ \node[vertex,label=right:{$z'$}] at (s){$3$};
+ \node[vertex,label=right:{$z$}] at (z){$4$};
+ \node[vertex] at (v){$v$};
+\end{scope}
+\end{tikzpicture}
+\caption{On the left, $z\in C_{xy}$ and $v\in D_{xy}$ give an induced paw. Dashed lines indicate nonedges. On the right, the two thick edges belong to the two matchings. The four neighbors of $v$ have distinct colors in $G-xz$.}
+\label{fig:paw}
+\end{figure}
+
+\begin{proposition}\label{prop:paw}
+Under \eqref{eq:density}, $\omega\le 2R+b(2P+B)+o(1)$.
+\end{proposition}
+\begin{proof}
+For a retained edge $xy$ put $C'=C\cap S_y\cap S_x$. Only $o(n^3)$ ordered triangles contain an edge that is not retained. Thus restricting the count to retained edges $xy$ and $z\in C'$ changes $\omega$ by $o(1)$, since there are at most $n$ choices for the fourth vertex.
+
+By Lemma~\ref{lem:matching}, at most $r_y(x)+r_x(y)$ vertices of $D$ fail to be covered by both matchings. They contribute at most $n(r_y(x)+r_x(y))$ edges to $e(C',D)$. For each vertex $v$ covered by both matchings, Lemma~\ref{lem:common} gives
+\[
+ d_J(v)\le1+|J\setminus N(a)|,
+\]
+where $a$ is its partner in $A_y(x)$. Distinct vertices $v$ have distinct partners $a$. If there is such a vertex $v$, then $x\in W_y$ by the definition of $A_y(x)$. For each $z\in J$, the edge $xz$ lies in $G[S_y]$, so $x$ and $z$ lie on opposite sides of the same component. All the partners $a$ lie on the side of $x$ and are non-cut vertices. Thus at most $b_y(z)$ of them miss $z$. The number of edges from $J$ to vertices covered by both matchings is therefore at most $n+\sum_{z\in J}b_y(z)$.
+
+There are at most $bn$ vertices covered by both matchings, since their partners lie in $A_y(x)$. For $z\in C'\setminus J$ we use this bound on the number of their neighbors at $z$. Consequently
+\begin{equation}\label{eq:localpaw}
+ e(C',D)\le n\big(r_y(x)+r_x(y)\big)+n+
+ \sum_{z\in J}b_y(z)+bn|C'\setminus J|,
+\end{equation}
+where the sum over $J$ may be omitted if either matching is empty.
+
+Sum \eqref{eq:localpaw} over the retained ordered edges. The first term contributes at most $2n\sum_y R_y$. In summing the third term we need only consider $x\in W_y$, since otherwise the first matching is empty. For fixed $y,z$ there are at most $bn$ such choices of $x$ on the side opposite $z$. Thus the third term contributes at most $bn\sum_y B_y$. Finally, $z\in C'\setminus J$ implies $z\in K_y$ or $z\in K_x$. In the former case the edge $zx$ is counted at $z$ in $P_y$, and in the latter case $zy$ is counted at $z$ in $P_x$. There are therefore at most $2\sum_y P_y$ such triples. Dividing by $n^4$ proves the proposition.
+\end{proof}
+
+When we sum $m_{xy}$ over the ordered triangles $(x,y,z)$, each ordered edge $(x,y)$ occurs $|C_{xy}|$ times. We therefore need an estimate on the corresponding weighted sum. By inclusion-exclusion,
+\begin{equation}\label{eq:CD}
+ |C_{xy}|=|D_{xy}|+a_x+a_y.
+\end{equation}
+This identity allows us to use the matchings a second time.
+
+\begin{lemma}\label{lem:weight}
+Under \eqref{eq:density},
+\[
+ \frac{1}{n^5}\sum_{(x,y)\in\vec E(G)} |C_{xy}|m_{xy}
+ \le 0.28\omega+13\delta+o(1).
+\]
+\end{lemma}
+\begin{proof}
+The edges that are not retained contribute $o(n^5)$ to the sum, since only $o(n^3)$ ordered triangles contain such an edge and $m_{xy}\le n^2/4$. For a retained edge, Lemmas~\ref{lem:matching} and~\ref{lem:est} give $|D_{xy}|\le0.26n+r_y(x)$. Expanding $(5u-0.1n)^2\ge0$ gives $u\le0.01n+25u^2/n$. Applying this to $a_x$ and $a_y$ in \eqref{eq:CD} gives
+\[
+ |C_{xy}|\le0.28n+r_y(x)+\frac{25}{n}(a_x^2+a_y^2).
+\]
+Multiply by $m_{xy}$ and sum. For the last two terms use $m_{xy}\le|C_{xy}||D_{xy}|\le n^2/4$. The sum of $r_y(x)$ over the retained ordered edges is at most $Rn^3$, and
+$\sum_{(x,y)\in\vec E(G)}(a_x^2+a_y^2)=2\sum_xd_xa_x^2\le2n\sum_xa_x^2$.
+After division by $n^5$ the bound is therefore
+$0.28\omega+R/4+12.5\delta+o(1)\le0.28\omega+13\delta+o(1)$ by \eqref{eq:moments}.
+\end{proof}
+
+\begin{proposition}\label{prop:tri}
+Under \eqref{eq:density}, $(\frac{1}{16}-\beta)\tau\le1.59\omega+43.5\delta+o(1)$.
+\end{proposition}
+\begin{proof}
+For an ordered triangle $\sigma=(x,y,z)$, let $X_i$ be the set of vertices with exactly $i$ neighbors in $\{x,y,z\}$ and put $s_i=|X_i|$. In particular, $x,y,z\in X_2$. Write $h=a_x+a_y+a_z$. Since $\sum_i s_i=n$ and $\sum_i i s_i=3n/2+h$, we have
+$s_0=n/4-s_1/2+(s_3-h)/2$.
+
+By Lemma~\ref{lem:est} and Cauchy--Schwarz, the sum of the degrees of the vertices in $X_0$ is at least $s_0n/2-(\beta+o(1))n^2$. At most $s_0(s_0+s_1)$ of this sum comes from neighbors in $X_0\cup X_1$. Hence
+\begin{align}
+ e(X_0,X_2\cup X_3)
+ &\ge s_0(n/2-s_0-s_1)-(\beta+o(1))n^2\notag\\
+ &=\left(\frac n4-\frac{s_1}{2}\right)^2-\frac{(s_3-h)^2}{4}-(\beta+o(1))n^2\notag\\
+ &\ge\left(\frac{1}{16}-\beta-o(1)\right)n^2-\frac{ns_1}{4}-\frac{s_3^2+h^2}{2}.\label{eq:triangle}
+\end{align}
+For each edge counted on the left, its endpoint in $X_2\cup X_3$ is adjacent to both ends of some edge of $\sigma$, whereas its endpoint in $X_0$ is adjacent to neither. Thus
+$e(X_0,X_2\cup X_3)\le m_{xy}+m_{yz}+m_{zx}$.
+Each ordered edge $(x,y)$ occurs in a fixed position in exactly $|C_{xy}|$ ordered triangles. By Lemma~\ref{lem:weight},
+\[
+ \sum_{\sigma\in\mathcal T}e(X_0,X_2\cup X_3)
+ \le3\sum_{(x,y)\in\vec E(G)}|C_{xy}|m_{xy}
+ \le(0.84\omega+39\delta+o(1))n^5.
+\]
+
+Every vertex of $X_1$ has a unique neighbor in the triangle. According as this neighbor is $x,y$ or $z$, the three sums are equal by cyclic permutation. For neighbor $z$ the contribution is exactly $d_{D_{xy}}(z)$. Hence $\sum_{\sigma\in\mathcal T}s_1=3\omega n^4$. Also $\sum_\sigma s_3^2\le n\sum_\sigma s_3=o(n^5)$ by the bound on the number of ordered copies of $K_4$. Finally $h^2\le3(a_x^2+a_y^2+a_z^2)$, and a vertex occurs in each fixed position in at most $n^2$ ordered triangles. Thus
+$\sum_\sigma h^2\le9n^2\sum_xa_x^2\le(9\delta+o(1))n^5$.
+Summing \eqref{eq:triangle} and dividing by $n^5$ gives the result, since $0.84+\frac{3}{4}=1.59$ and $39+\frac{9}{2}=43.5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+By Proposition~\ref{prop:paw} and Lemma~\ref{lem:est},
+\[
+ \omega\le4\delta+b(2\beta+18\delta)+o(1)
+ =0.00026217+o(1).
+\]
+In particular, $\omega<0.000263$ for all sufficiently large $n$. By Proposition~\ref{prop:tri},
+\[
+ \left(\frac{1}{16}-\beta\right)\tau
+ \le 1.59\cdot0.000263+43.5\delta+o(1)
+ =0.000429045+o(1).
+\]
+Since $(\frac{1}{16}-\beta)0.00695=0.0004309$, we have $\tau<0.00695$ for all sufficiently large $n$. This contradicts Corollary~\ref{cor:tri}.
+\end{proof}
+
+\section{Six-Critical Graphs Whose Cores Are Joins}\label{sec:join}
+
+\begin{proof}[Proof of Theorem~\ref{thm:join}]
+Let $G$ be a six-critical graph of order $n$ whose core $H$ is a nontrivial join. The components of $\overline H$ give a decomposition of $H$ into the join of their induced subgraphs in $H$. The chromatic numbers of these factors sum to six. Each factor is critical with respect to both vertex and edge deletion, since a deletion within one factor decreases the chromatic number of $H$ and leaves the other factors unchanged.
+
+If $H$ has a universal vertex $v$, then $\chi(H-v)=5$ and deleting any edge of $H-v$ decreases its chromatic number, since $H=K_1\vee(H-v)$. Keeping all isolated vertices of $G$, we see that $G-v$ is five-critical. By Theorem~\ref{thm:gap},
+\[
+ e(G)\le f_5(n-1)+n-1
+ <\frac{1-10^{-6}}{4}(n-1)^2+n-1.
+\]
+For sufficiently large $n$ this is less than $\frac{m^2}{4}+m-1$, since $m\ge n-1$.
+
+Otherwise no factor is a single vertex. A two-chromatic factor would be a single edge by criticality, but its complement would be disconnected. Thus there are exactly two factors, both three-chromatic. Each contains an odd cycle and so is itself an odd cycle by criticality.
+
+Conversely, the join of two odd cycles of lengths $p,q$ is six-critical. If an edge of one cycle is deleted, use two colors on the resulting path and three other colors on the second cycle. If an edge between the cycles is deleted, give its endpoints a common color and use two disjoint pairs of new colors on the remaining paths. Adding isolated vertices preserves criticality.
+
+Put $s=p+q$. The number of edges is $pq+s$. For fixed even $s$, the identity $4pq=s^2-(p-q)^2$ shows that the product is largest when $p$ and $q$ are the two odd integers nearest to $s/2$ with sum $s$, allowing equality. The maximum is $s^2/4$ if $s/2$ is odd and $s^2/4-1$ otherwise. Adding $s$ gives a strictly increasing function of even $s\ge6$, since increasing $s$ by two increases the quadratic and linear terms by $s+3$ and changes the correction by at most one. Hence $s=m$, and the unordered pair $\{p,q\}$ is uniquely determined. This proves the theorem.
+\end{proof}
+
+Theorem~\ref{thm:join} leaves the case in which the complement of the core is connected. A graph with $o(n^3)$ triangles has at most $n^2/4+o(n^2)$ edges by the triangle removal lemma and Mantel's theorem. Hence a sequence of six-critical graphs exceeding $n^2/4$ by a fixed positive multiple of $n^2$ would have to contain $\Omega(n^3)$ triangles. The proof of Lemma~\ref{lem:common} uses the fact that two colors suffice on the component after deleting $z$. For six-critical graphs the corresponding coloring argument can leave three colors, and connectivity alone no longer forces $f$ and $y$ to have the same color.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT for the exploration of some proof strategies and calculations, and for
+auxiliary tasks, including improving the organization and clarity of the manuscript and addressing some possible
+inconsistencies or gaps.
+
+\begin{thebibliography}{9}
+\bibitem{Problem}
+T.~F.~Bloom (ed.),
+\href{https://www.erdosproblems.com/917}{Erd\H{o}s Problem 917}, part (ii).
+\bibitem{Davis}
+C.~Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/8e733bbc3936d8374820cef069f4a1e4ca0ed49c/research/erdos-917-six-critical/PROOF.md}{One dimension bound for all witness rectangles}.
+Research notes, \emph{Solved conjectures}, December 2026, revision \texttt{8e733bb}.
+\bibitem{Erdos}
+P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1969-13.pdf}{Problems and results in chromatic graph theory}.
+In \emph{Proof Techniques in Graph Theory}, Academic Press, 1969, pp.~27--35.
+\bibitem{Report}
+Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/917}{Problem 917, working report}, Theorem~4.3, July 27, 2026.
+\bibitem{Fox}
+J.~Fox,
+\href{https://arxiv.org/abs/1006.1300}{A new proof of the graph removal lemma},
+\emph{Ann. of Math.} \textbf{174} (2011), 561--579.
+\bibitem{LMY}
+C.~Luo, J.~Ma and T.~Yang,
+\href{https://arxiv.org/pdf/2301.01656}{On the maximum number of edges in $k$-critical graphs}.
+\emph{Combin. Probab. Comput.} \textbf{32} (2023), 900--911.
+\Doi{10.1017/S0963548323000238}{Journal version}.
+\bibitem{Tosk}
+ToskElCalcetin,
+\href{https://erdosproblemaday.com/submission/9b435q}{Submission 9b435q on Erd\H{o}s Problem 917}, Theorem~1, Lemmas~1--3 and Corollary~2.
+\emph{Erd\H{o}s Problem a Day}, December 22, 2026.
+\bibitem{ToftFive}
+ToskElCalcetin,
+\href{https://erdosproblemaday.com/submission/ktagf5}{Submission ktagf5 on Erd\H{o}s Problem 917}, Theorem~1(b).
+\emph{Erd\H{o}s Problem a Day}, December 23, 2026.
+\href{https://github.com/ToskElCalcetin/erdos-lean/blob/527c307164e90faae9eb07bdda609c1c492231fb/problems/Erdos917/FourBelowFive/Main.lean}{Associated Lean development}.
+\end{thebibliography}
+\end{document}
